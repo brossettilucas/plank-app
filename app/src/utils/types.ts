@@ -30,4 +30,10 @@ export interface Log {
     } | undefined
 }
 
+export interface ActionTrendsOutput {
+    user_id: number | undefined,
+    action: string | undefined,
+    count: number | undefined
+};
+
 export type UserSummaryInputTypes = "user_id" | "start_time" | "end_time";

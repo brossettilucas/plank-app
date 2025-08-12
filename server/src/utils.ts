@@ -64,3 +64,24 @@ export function getAverageAndFrequency(
     }, {} as Record<string, Record<string, string | number>>);
 
 }
+
+export function getTrendsFrequency(
+    array: any[],
+    topValues: number
+) {
+    const trends = array.reduce((acc, value) => {
+        const key = [value['user_id'], value['action']].join('|');
+        acc.set(key, (acc.get(key) || 0) + 1);
+        return acc;
+    }, new Map());
+
+    const topTrends = [...trends.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, topValues)
+        .map(([key, count]) => {
+            const [user_id, action] = key.split('|');
+            return { user_id, action, count };
+        });
+
+    return topTrends;
+}
