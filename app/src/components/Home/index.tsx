@@ -36,22 +36,31 @@ export default function Home() {
     }
 
     return (
-        <div className="table-responsive">
-            <table className="table table-striped">
-                <thead>
-                    <tr>
-                        <th scope="col"></th>
-                        <th scope="col">user_id</th>
-                        <th scope="col">timestamp</th>
-                        <th scope="col">action</th>
-                        <th scope="col">metadata:page</th>
-                        <th scope="col">metadata:duration</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {buildRows()}
-                </tbody>
-            </table>
+        <div>
+            <div className="px-2 py-2 border-bottom">
+                <p className="mb-2 fw-semibold medium">
+                    First 12 entries of dataframe:
+                </p>
+            </div>
+
+            {/* Table */}
+            <div className="table-responsive">
+                <table className="table table-hover align-middle">
+                    <thead className="table-light">
+                        <tr>
+                            <th scope="col"></th>
+                            <th scope="col">user_id</th>
+                            <th scope="col">timestamp</th>
+                            <th scope="col">action</th>
+                            <th scope="col">metadata:page</th>
+                            <th scope="col">metadata:duration</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {buildRows()}
+                    </tbody>
+                </table>
+            </div>
         </div>
 
     )

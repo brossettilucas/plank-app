@@ -111,6 +111,11 @@ function UserSummaryForm() {
                 </div>
             ) : (
                 <div>
+                    <div className="px-2 py-2 border-bottom">
+                        <p className="mb-2 medium">
+                            Type your user_id to retrieve your log stats. <br /> Use the optional values start_time and end_time to filter your logs between the specified span of time.
+                        </p>
+                    </div>
                     <form onSubmit={handleSubmit}>
                         <div className="form-group mb-3">
                             <label htmlFor="exampleInputUserId">User ID</label>
