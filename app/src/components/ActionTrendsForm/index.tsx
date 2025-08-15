@@ -1,8 +1,9 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { API_URL } from "../../utils/constants";
 import type { ActionTrendsOutput, UserSummaryInputTypes } from "../../utils/types";
+import BarChart from "../BarChart/BarChart";
 
-function ActionTrensForm() {
+function ActionTrendsForm() {
     const [timeInput, setTimeInput] = useState<(Date | null)[]>([null, null]);
     const [showTrends, setShowTrends] = useState(false);
     const [trends, setTrends] = useState<ActionTrendsOutput[]>([]);
@@ -72,33 +73,10 @@ function ActionTrensForm() {
         )
     }
 
-    const renderTable = () => {
-        return (
-            <div>
-                <div className="table-responsive">
-                    <table className="table table-striped">
-                        <thead>
-                            <tr>
-                                <th scope="col"></th>
-                                <th scope="col">user_id</th>
-                                <th scope="col">action</th>
-                                <th scope="col">count</th>
-                            </tr >
-                        </thead >
-                        <tbody>
-                            {trends?.map((userAction, index) => {
-                                return (
-                                    <tr key={index}>
-                                        <th scope="row">{index}</th>
-                                        <td>{String(userAction.user_id)}</td>
-                                        <td>{String(userAction.action)}</td>
-                                        <td>{String(userAction.count)}</td>
-                                    </tr>
-                                )
-                            })}
-                        </tbody>
-                    </table >
-                </div >
+    return (
+        <div>
+            {!showTrends ? renderForm() : (<div>
+                <BarChart trends={trends} />
                 <div>
                     <a
                         className="btn btn-primary mt-3"
@@ -108,16 +86,9 @@ function ActionTrensForm() {
                         }}
                     >Filter trends by another time period</a>
                 </div>
-            </div>
-
-        )
-    }
-
-    return (
-        <div>
-            {!showTrends ? (renderForm()) : (renderTable())}
+            </div>)}
         </div >
     )
 }
 
-export default ActionTrensForm;
+export default ActionTrendsForm;
